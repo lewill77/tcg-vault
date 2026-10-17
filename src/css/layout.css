@@ -14,31 +14,78 @@ nav {
     top: 0;
     left: 0;
     right: 0;
+    height: 70px;
+    box-sizing: border-box;
     z-index: 900;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
-    background: rgba(248, 247, 244, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--grey-light);
+    padding: 0 40px;
+    background: rgba(252, 250, 246, 0.94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 20px rgba(180, 140, 50, 0.04);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+body.modal-open nav,
+nav.nav-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Liseret coloré raffiné en bas de la navbar (or Yu-Gi-Oh / violet Lorcana & QCCU / bleu céleste Pokémon & LODT) */
+nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        rgba(218, 165, 32, 0.85) 0%, 
+        rgba(168, 85, 247, 0.75) 35%, 
+        rgba(59, 130, 246, 0.75) 70%, 
+        rgba(218, 165, 32, 0.85) 100%
+    );
+    opacity: 0.92;
 }
 
 .nav-logo {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    color: var(--black);
     text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    line-height: 0;
+    padding: 2px;
+}
+
+.nav-logo:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.nav-logo-icon {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.35));
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.nav-logo:hover .nav-logo-icon {
+    transform: scale(1.08) rotate(-2deg);
+    filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.5));
 }
 
 .nav-links {
     display: flex;
     gap: 32px;
     list-style: none;
+    align-items: center;
 }
 
 .nav-links li a,
@@ -53,21 +100,36 @@ nav {
     transition: color 0.2s;
     border: none;
     background: none;
+    position: relative;
+    padding: 4px 0;
 }
 
-.nav-links li span:hover,
-.nav-links li a:hover {
-    color: var(--black);
+.nav-links li a:hover,
+.nav-links li span:hover {
+    color: #b88d23;
 }
 
+.nav-links li a.active,
 .nav-links li span.active {
     color: var(--black);
-    border-bottom: 1px solid var(--black);
+    font-weight: 500;
+}
+
+.nav-links li a.active::after,
+.nav-links li span.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #d4af37, #996515);
+    border-radius: 1px;
 }
 
 @media (max-width: 768px) {
     nav {
-        padding: 16px 20px;
+        padding: 0 20px;
     }
 
     .nav-links {

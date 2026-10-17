@@ -68,6 +68,14 @@ export function updateHomeStats() {
     if (ygoOwnedEl) {
         ygoOwnedEl.textContent = ygoOwned;
     }
+    const ygoCardCountEl = document.getElementById('ygo-card-count');
+    if (ygoCardCountEl) {
+        ygoCardCountEl.innerHTML = `<span id="ygo-owned-count">${ygoOwned}</span> / 2 235 cartes obtenues`;
+    }
+    const ygoSetCountEl = document.getElementById('ygo-set-count');
+    if (ygoSetCountEl) {
+        ygoSetCountEl.textContent = '10 extensions';
+    }
 
     const lorcanaOwned = LORCANA_CARDS.filter(c => getOwnedRarities(c).length > 0).length;
     const lorcanaOwnedEl = document.getElementById('lorcana-owned-count');

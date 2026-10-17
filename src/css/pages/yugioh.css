@@ -4,16 +4,407 @@
 #yugioh,
 #lorcana,
 #pokemon {
-    padding-top: 80px;
+    padding-top: 70px;
 }
 
 .page-header {
+    position: relative;
     padding: 48px 40px 32px;
     border-bottom: 1px solid var(--grey-light);
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 24px;
     align-items: end;
+    overflow: hidden;
+    background: #190726;
+    transition: background 0.4s ease;
+}
+
+.page-header-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url('/src/assets/qccu-perfect-banner.jpg'),
+        linear-gradient(to right, rgba(16, 4, 25, 0.78) 0%, rgba(16, 4, 25, 0.15) 45%, rgba(16, 4, 25, 0.15) 55%, rgba(16, 4, 25, 0.78) 100%),
+        url('/src/assets/qccu-bg.jpg');
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center center, center center, center center;
+    background-size: contain, cover, cover;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page-header-main,
+.page-meta {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Thème immersif violet pour QCCU ── */
+.page-header[data-set="QCCU-JP"] .page-title,
+.page-header.has-qccu .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.page-header[data-set="QCCU-JP"] .page-title em,
+.page-header.has-qccu .page-title em {
+    color: #f6e6b8;
+    text-shadow: 0 0 16px rgba(246, 230, 184, 0.4);
+}
+
+.page-header[data-set="QCCU-JP"] .page-eyebrow,
+.page-header.has-qccu .page-eyebrow {
+    color: #dfcefc;
+}
+
+.page-header[data-set="QCCU-JP"] .page-eyebrow::before,
+.page-header.has-qccu .page-eyebrow::before {
+    background: #dfcefc;
+}
+
+.page-header[data-set="QCCU-JP"] .set-badge,
+.page-header.has-qccu .set-badge {
+    background: rgba(10, 2, 16, 0.75);
+    border: 1px solid rgba(220, 185, 255, 0.4);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+.page-header[data-set="QCCU-JP"] #set-card-count,
+.page-header.has-qccu #set-card-count {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.page-header[data-set="QCCU-JP"] .page-meta,
+.page-header.has-qccu .page-meta {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.page-header[data-set="QCCU-JP"] .page-meta strong,
+.page-header.has-qccu .page-meta strong {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+#yugioh #extension-select {
+    background: rgba(12, 18, 30, 0.85);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
+}
+
+#yugioh #extension-select:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(12, 18, 30, 0.95);
+}
+
+#yugioh #extension-select option {
+    background: #0d1322;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+.page-header[data-set="QCCU-JP"] #extension-select,
+.page-header.has-qccu #extension-select {
+    background: rgba(20, 6, 32, 0.85);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+}
+
+/* ── Thème céleste doré pour Light of Destruction (LODT) ── */
+.page-header[data-set="LODT"] {
+    background: #0b121e;
+}
+
+.page-header[data-set="LODT"] .page-header-bg {
+    background-image: 
+        url('/src/assets/lodt-banner.jpg'),
+        linear-gradient(to right, rgba(10, 16, 26, 0.85) 0%, rgba(10, 16, 26, 0.15) 45%, rgba(10, 16, 26, 0.15) 55%, rgba(10, 16, 26, 0.85) 100%),
+        url('/src/assets/lodt-bg.jpg');
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center top, center center, center center;
+    background-size: contain, cover, cover;
+}
+
+.page-header[data-set="LODT"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.page-header[data-set="LODT"] .page-title em {
+    color: #ffd770;
+    text-shadow: 0 0 16px rgba(255, 215, 112, 0.5);
+}
+
+.page-header[data-set="LODT"] .page-eyebrow {
+    color: #c8dff5;
+}
+
+.page-header[data-set="LODT"] .page-eyebrow::before {
+    background: #ffd770;
+}
+
+.page-header[data-set="LODT"] .set-badge {
+    background: rgba(10, 16, 26, 0.82);
+    border: 1px solid rgba(255, 215, 112, 0.45);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+.page-header[data-set="LODT"] #set-card-count {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.page-header[data-set="LODT"] .page-meta {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.page-header[data-set="LODT"] .page-meta strong {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.page-header[data-set="LODT"] #extension-select {
+    background: rgba(12, 19, 32, 0.88);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 215, 112, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+/* ── MP-24 : 25th Anniversary Tin Dueling Mirrors ── */
+.page-header[data-set="MP24"],
+.page-header[data-set="MP-24"] {
+    background: #060e1d;
+}
+.page-header[data-set="MP24"] .page-header-bg,
+.page-header[data-set="MP-24"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-MP24.jpg'),
+        linear-gradient(to right, rgba(6, 14, 29, 0.88) 0%, rgba(6, 14, 29, 0.2) 45%, rgba(6, 14, 29, 0.2) 55%, rgba(6, 14, 29, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="MP24"] .page-title,
+.page-header[data-set="MP-24"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="MP24"] .page-title em,
+.page-header[data-set="MP-24"] .page-title em {
+    color: #70d6ff;
+    text-shadow: 0 0 16px rgba(112, 214, 255, 0.5);
+}
+.page-header[data-set="MP24"] .set-badge,
+.page-header[data-set="MP-24"] .set-badge {
+    background: rgba(6, 14, 29, 0.85);
+    border: 1px solid rgba(112, 214, 255, 0.45);
+    color: #ffffff;
+}
+
+/* ── MP-21 : 2021 Tin of Ancient Battles ── */
+.page-header[data-set="MP21"],
+.page-header[data-set="MP-21"] {
+    background: #180d05;
+}
+.page-header[data-set="MP21"] .page-header-bg,
+.page-header[data-set="MP-21"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-MP21.jpg'),
+        linear-gradient(to right, rgba(24, 13, 5, 0.88) 0%, rgba(24, 13, 5, 0.2) 45%, rgba(24, 13, 5, 0.2) 55%, rgba(24, 13, 5, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="MP21"] .page-title,
+.page-header[data-set="MP-21"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="MP21"] .page-title em,
+.page-header[data-set="MP-21"] .page-title em {
+    color: #ffb703;
+    text-shadow: 0 0 16px rgba(255, 183, 3, 0.5);
+}
+.page-header[data-set="MP21"] .set-badge,
+.page-header[data-set="MP-21"] .set-badge {
+    background: rgba(24, 13, 5, 0.85);
+    border: 1px solid rgba(255, 183, 3, 0.45);
+    color: #ffffff;
+}
+
+/* ── RA02 : 25th Anniversary Rarity Collection II ── */
+.page-header[data-set="RA02"] {
+    background: #11121c;
+}
+.page-header[data-set="RA02"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-RA02.jpg'),
+        linear-gradient(to right, rgba(17, 18, 28, 0.88) 0%, rgba(17, 18, 28, 0.2) 45%, rgba(17, 18, 28, 0.2) 55%, rgba(17, 18, 28, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="RA02"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="RA02"] .page-title em {
+    color: #e2e8f0;
+    text-shadow: 0 0 16px rgba(226, 232, 240, 0.6);
+}
+.page-header[data-set="RA02"] .set-badge {
+    background: rgba(17, 18, 28, 0.85);
+    border: 1px solid rgba(226, 232, 240, 0.45);
+    color: #ffffff;
+}
+
+/* ── LEDE : Legacy of Destruction ── */
+.page-header[data-set="LEDE"] {
+    background: #1b0705;
+}
+.page-header[data-set="LEDE"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-LEDE.jpg'),
+        linear-gradient(to right, rgba(27, 7, 5, 0.88) 0%, rgba(27, 7, 5, 0.2) 45%, rgba(27, 7, 5, 0.2) 55%, rgba(27, 7, 5, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="LEDE"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="LEDE"] .page-title em {
+    color: #ff5400;
+    text-shadow: 0 0 16px rgba(255, 84, 0, 0.5);
+}
+.page-header[data-set="LEDE"] .set-badge {
+    background: rgba(27, 7, 5, 0.85);
+    border: 1px solid rgba(255, 84, 0, 0.45);
+    color: #ffffff;
+}
+
+/* ── SDLI : Realm of Light ── */
+.page-header[data-set="SDLI"] {
+    background: #0f172a;
+}
+.page-header[data-set="SDLI"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-SDLI.jpg'),
+        linear-gradient(to right, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.2) 45%, rgba(15, 23, 42, 0.2) 55%, rgba(15, 23, 42, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="SDLI"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="SDLI"] .page-title em {
+    color: #fef08a;
+    text-shadow: 0 0 16px rgba(254, 240, 138, 0.5);
+}
+.page-header[data-set="SDLI"] .set-badge {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(254, 240, 138, 0.45);
+    color: #ffffff;
+}
+
+/* ── SDFC : Freezing Chains ── */
+.page-header[data-set="SDFC"] {
+    background: #071620;
+}
+.page-header[data-set="SDFC"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-SDFC.jpg'),
+        linear-gradient(to right, rgba(7, 22, 32, 0.88) 0%, rgba(7, 22, 32, 0.2) 45%, rgba(7, 22, 32, 0.2) 55%, rgba(7, 22, 32, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="SDFC"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="SDFC"] .page-title em {
+    color: #67e8f9;
+    text-shadow: 0 0 16px rgba(103, 232, 249, 0.5);
+}
+.page-header[data-set="SDFC"] .set-badge {
+    background: rgba(7, 22, 32, 0.85);
+    border: 1px solid rgba(103, 232, 249, 0.45);
+    color: #ffffff;
+}
+
+/* ── YGLD : Yugi's Legendary Decks ── */
+.page-header[data-set="YGLD"] {
+    background: #1f1005;
+}
+.page-header[data-set="YGLD"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-YGLD.jpg'),
+        linear-gradient(to right, rgba(31, 16, 5, 0.88) 0%, rgba(31, 16, 5, 0.2) 45%, rgba(31, 16, 5, 0.2) 55%, rgba(31, 16, 5, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="YGLD"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="YGLD"] .page-title em {
+    color: #fbbf24;
+    text-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
+}
+.page-header[data-set="YGLD"] .set-badge {
+    background: rgba(31, 16, 5, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #ffffff;
+}
+
+/* ── MP-25 : 2025 Mega-Pack Tin ── */
+.page-header[data-set="MP25"],
+.page-header[data-set="MP-25"] {
+    background: #11091e;
+}
+.page-header[data-set="MP25"] .page-header-bg,
+.page-header[data-set="MP-25"] .page-header-bg {
+    background-image: 
+        url('/src/assets/ygo-banner-MP25.jpg'),
+        linear-gradient(to right, rgba(17, 9, 30, 0.88) 0%, rgba(17, 9, 30, 0.2) 45%, rgba(17, 9, 30, 0.2) 55%, rgba(17, 9, 30, 0.88) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+}
+.page-header[data-set="MP25"] .page-title,
+.page-header[data-set="MP-25"] .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.page-header[data-set="MP25"] .page-title em,
+.page-header[data-set="MP-25"] .page-title em {
+    color: #c084fc;
+    text-shadow: 0 0 16px rgba(192, 132, 252, 0.5);
+}
+.page-header[data-set="MP25"] .set-badge,
+.page-header[data-set="MP-25"] .set-badge {
+    background: rgba(17, 9, 30, 0.85);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #ffffff;
 }
 
 .page-eyebrow {
@@ -78,15 +469,15 @@
 
 /* CONTROLS */
 .controls {
-    padding: 20px 40px;
+    padding: 8px 40px;
     border-bottom: 1px solid var(--grey-light);
     display: flex;
-    gap: 16px;
+    gap: 14px;
     align-items: center;
     flex-wrap: wrap;
     background: var(--white);
     position: sticky;
-    top: 60px;
+    top: 70px;
     z-index: 50;
 }
 
@@ -108,7 +499,7 @@
 
 .search-input {
     width: 100%;
-    padding: 10px 14px 10px 36px;
+    padding: 8px 14px 8px 36px;
     border: 1px solid var(--grey-light);
     background: transparent;
     font-family: var(--font-mono);
@@ -128,7 +519,7 @@
 }
 
 .ctrl-select {
-    padding: 10px 32px 10px 14px;
+    padding: 8px 32px 8px 14px;
     border: 1px solid var(--grey-light);
     background: var(--white);
     font-family: var(--font-mono);
@@ -150,7 +541,7 @@
 }
 
 .ctrl-btn {
-    padding: 10px 18px;
+    padding: 8px 16px;
     border: 1px solid var(--grey-light);
     background: transparent;
     font-family: var(--font-mono);
@@ -171,7 +562,7 @@
 
 .ctrl-divider {
     width: 1px;
-    height: 28px;
+    height: 24px;
     background: var(--grey-light);
 }
 
@@ -276,7 +667,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: calc(100vh - 80px);
+    min-height: calc(100vh - 70px);
     gap: 24px;
     text-align: center;
     padding: 40px;
@@ -313,7 +704,7 @@
     }
 
     .controls {
-        padding: 16px 20px;
+        padding: 8px 16px;
     }
 
     .stat-bar {

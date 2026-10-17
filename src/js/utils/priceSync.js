@@ -21,7 +21,18 @@ const SET_RELEASE_DATES = {
     'QCCU': '2024-02-23',
     'QCCU-JP': '2024-02-23',
     'LODT': '2008-05-13',
-    'LODT-FR': '2008-05-13'
+    'LODT-FR': '2008-05-13',
+    'MP24': '2024-09-19',
+    'MP-24': '2024-09-19',
+    'MP21': '2021-09-30',
+    'MP-21': '2021-09-30',
+    'RA02': '2024-05-23',
+    'LEDE': '2024-04-25',
+    'SDLI': '2014-06-27',
+    'SDFC': '2021-02-18',
+    'YGLD': '2015-11-12',
+    'MP25': '2025-09-04',
+    'MP-25': '2025-09-04'
 };
 
 /**
@@ -103,6 +114,9 @@ export function getCurrentMarketPrice(card, rarity) {
         const rarityMultipliers = {
             'Quarter Century': 6.5,
             'Ultimate Rare': 3.8,
+            "Collector's Rare": 4.5,
+            'Platinum Secret Rare': 3.2,
+            'Prismatic Secret': 3.0,
             'Secret Rare': 2.4,
             'Ultra Rare': 1.5,
             'Super Rare': 1.0,
@@ -142,8 +156,8 @@ export function seedCardHistoryIfEmpty(card, rarity) {
     const isLorcana = state.currentGame === 'lorcana' || !!document.getElementById('lorcana');
     const setKey = isLorcana 
         ? (card.set || '1') 
-        : (card.number.startsWith('LODT') ? 'LODT' : 'QCCU');
-    const releaseDateStr = SET_RELEASE_DATES[setKey] || (isLorcana ? '2023-08-18' : '2024-02-23');
+        : (card.set || (card.number ? card.number.split('-')[0] : 'QCCU'));
+    const releaseDateStr = SET_RELEASE_DATES[setKey] || SET_RELEASE_DATES[setKey.replace('-', '')] || (isLorcana ? '2023-08-18' : '2024-02-23');
     const releaseDate = new Date(releaseDateStr);
     const now = new Date();
 

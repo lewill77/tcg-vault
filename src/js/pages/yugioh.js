@@ -1,11 +1,19 @@
 import { YGO_CARDS } from '../../data/ygo-cards.js';
+import { YGO_SETS } from '../../data/sets.js';
 import { renderCards, getFilteredCards } from '../components/cardGrid.js';
 import { fetchSetPrices } from '../api.js';
 import { getPriceForCard, getAvgPrice, getCardRarityPrices } from '../utils/formatters.js';
 import { state, getOwnedRarities, getCardRarityQuantity } from '../state.js';
 import { getCurrentMarketPrice } from '../utils/priceSync.js';
 
+export function getSetCards() {
+    const cur = state.currentSet || 'QCCU-JP';
+    const clean = cur.replace('-', '');
+    return YGO_CARDS.filter(c => c.set === cur || c.set === clean || c.number.startsWith(cur) || c.number.startsWith(clean));
+}
+
 export async function loadYGOPage() {
+    updateSetHeader();
     updateRarityFilterDropdown();
     updateStats();
     updateTotalValue();
@@ -14,19 +22,68 @@ export async function loadYGOPage() {
     updateTotalValue();
 }
 
+export function updateSetHeader() {
+    const cur = state.currentSet || 'QCCU-JP';
+    const clean = cur.replace('-', '');
+    const setInfo = YGO_SETS[cur] || YGO_SETS[clean] || YGO_SETS['QCCU-JP'];
+    if (setInfo) {
+        const titleEl = document.getElementById('set-title');
+        const badgeEl = document.getElementById('set-badge');
+        const countEl = document.getElementById('set-card-count');
+        if (titleEl) titleEl.innerHTML = setInfo.htmlTitle;
+        if (badgeEl) badgeEl.textContent = setInfo.badge;
+        if (countEl) countEl.textContent = setInfo.count + ' cartes dans le set';
+    }
+
+    const header = document.querySelector('.page-header');
+    const headerBg = document.querySelector('.page-header-bg');
+    if (header) {
+        header.setAttribute('data-set', clean);
+        if (cur === 'QCCU-JP' || clean === 'QCCU') {
+            header.classList.add('has-qccu');
+        } else {
+            header.classList.remove('has-qccu');
+        }
+    }
+    if (headerBg) {
+        headerBg.style.display = 'block';
+    }
+
+    const extSelect = document.getElementById('extension-select');
+    if (extSelect) {
+        const optionValues = Array.from(extSelect.options).map(o => o.value);
+        if (optionValues.includes(cur)) {
+            extSelect.value = cur;
+        } else if (optionValues.includes(clean)) {
+            extSelect.value = clean;
+        }
+    }
+}
+
 export function updateRarityFilterDropdown() {
     const filter = document.getElementById('rarity-filter');
     if (!filter) return;
 
-    const setCards = YGO_CARDS.filter(c => c.number.startsWith(state.currentSet));
+    const setCards = getSetCards();
     const raritySet = new Set();
     setCards.forEach(c => {
         (c.available_rarities || []).forEach(r => raritySet.add(r));
     });
 
     const rarities = Array.from(raritySet);
-    // Order standard rarities nicely if present
-    const order = ['Common', 'Rare', 'Super Rare', 'Ultra Rare', 'Secret Rare', 'Ultimate Rare', 'Quarter Century', 'Ghost Rare'];
+    const order = [
+        'Common', 
+        'Rare', 
+        'Super Rare', 
+        'Ultra Rare', 
+        'Secret Rare', 
+        'Prismatic Secret',
+        'Platinum Secret Rare',
+        "Collector's Rare",
+        'Ultimate Rare', 
+        'Quarter Century', 
+        'Ghost Rare'
+    ];
     rarities.sort((a, b) => {
         const ia = order.indexOf(a);
         const ib = order.indexOf(b);
@@ -50,7 +107,7 @@ export function updateRarityFilterDropdown() {
 }
 
 export function updateStats() {
-    const setCards = YGO_CARDS.filter(c => c.number.startsWith(state.currentSet));
+    const setCards = getSetCards();
     const availCounts = {};
     const ownedCounts = {};
     let totalSlots = 0;
@@ -81,7 +138,19 @@ export function updateStats() {
     });
 
     // Determine rarities to display in the stat bar
-    const order = ['Common', 'Rare', 'Super Rare', 'Ultra Rare', 'Secret Rare', 'Ultimate Rare', 'Quarter Century', 'Ghost Rare'];
+    const order = [
+        'Common', 
+        'Rare', 
+        'Super Rare', 
+        'Ultra Rare', 
+        'Secret Rare', 
+        'Prismatic Secret',
+        'Platinum Secret Rare',
+        "Collector's Rare",
+        'Ultimate Rare', 
+        'Quarter Century', 
+        'Ghost Rare'
+    ];
     const setRarities = Object.keys(availCounts).sort((a, b) => {
         const ia = order.indexOf(a);
         const ib = order.indexOf(b);
@@ -116,15 +185,17 @@ export function updateStats() {
 
     const ownedCountEl = document.getElementById('owned-count');
     if (ownedCountEl) {
-        let maxCardsInSet = totalSlots;
-        if (state.currentSet === 'QCCU-JP') maxCardsInSet = 662;
+        const cur = state.currentSet || 'QCCU-JP';
+        const clean = cur.replace('-', '');
+        const setInfo = YGO_SETS[cur] || YGO_SETS[clean];
+        const maxCardsInSet = (cur === 'QCCU-JP') ? 662 : (setInfo ? setInfo.count : setCards.length);
         ownedCountEl.textContent = `${totalOwnedSlots} / ${maxCardsInSet}`;
     }
 }
 
 export function updateTotalValue() {
     let total = 0;
-    const setCards = YGO_CARDS.filter(c => c.number.startsWith(state.currentSet));
+    const setCards = getSetCards();
 
     setCards.forEach(c => {
         const owned = getOwnedRarities(c);

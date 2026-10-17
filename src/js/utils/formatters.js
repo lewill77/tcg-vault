@@ -113,6 +113,9 @@ export function getRarityClass(rarity) {
         // Yu-Gi-Oh
         case 'Quarter Century': return 'foil-quarter-century';
         case 'Secret Rare': return 'foil-secret-rare';
+        case 'Prismatic Secret': return 'foil-secret-rare';
+        case 'Platinum Secret Rare': return 'foil-secret-rare';
+        case "Collector's Rare": return 'foil-quarter-century';
         case 'Ultimate Rare': return 'foil-ultimate-rare';
         case 'Ultra Rare': return 'foil-ultra-rare';
         case 'Super Rare': return 'foil-super-rare';
@@ -139,6 +142,9 @@ export function getRarityAcronym(rarity) {
         // Yu-Gi-Oh
         case 'Quarter Century': return 'QC';
         case 'Secret Rare': return 'SCR';
+        case 'Prismatic Secret': return 'PSCR';
+        case 'Platinum Secret Rare': return 'PLSR';
+        case "Collector's Rare": return 'CR';
         case 'Ultimate Rare': return 'ULTR';
         case 'Ultra Rare': return 'UR';
         case 'Super Rare': return 'SR';

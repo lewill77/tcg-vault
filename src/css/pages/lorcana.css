@@ -1,0 +1,319 @@
+/* ══════════════════════════════════════════
+   DISNEY LORCANA - HEADER & EXTENSION BANNERS
+   ══════════════════════════════════════════ */
+
+#lorcana .page-header {
+    position: relative;
+    padding: 48px 40px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    overflow: hidden;
+    background: #090717;
+    transition: background 0.4s ease;
+    min-height: 200px;
+}
+
+#lorcana .page-header-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.4s ease;
+}
+
+#lorcana .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+#lorcana .page-title em {
+    font-style: italic;
+    transition: color 0.3s ease;
+}
+
+#lorcana .page-meta strong {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+#lorcana #extension-select {
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+#lorcana .set-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+}
+
+#lorcana .page-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s ease;
+}
+
+#lorcana .page-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+}
+
+/* ── SET 1: Premier Chapitre (The First Chapter) ── */
+#lorcana .page-header[data-set="1"] {
+    background: #090717;
+}
+#lorcana .page-header[data-set="1"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(9, 7, 23, 0.90) 0%, rgba(9, 7, 23, 0.20) 45%, rgba(9, 7, 23, 0.20) 55%, rgba(9, 7, 23, 0.90) 100%),
+        url('/src/assets/lorcana-banner-1.jpg');
+}
+#lorcana .page-header[data-set="1"] .page-title em {
+    color: #ffd700;
+    text-shadow: 0 0 16px rgba(255, 215, 0, 0.45);
+}
+#lorcana .page-header[data-set="1"] .page-eyebrow {
+    color: #c4b5fd;
+}
+#lorcana .page-header[data-set="1"] .set-badge {
+    background: rgba(147, 51, 234, 0.25);
+    border: 1px solid rgba(196, 181, 253, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="1"] #extension-select {
+    background: rgba(22, 12, 46, 0.88);
+    border: 1.5px solid rgba(196, 181, 253, 0.45);
+}
+
+/* ── SET 2: L'Ascension des Floodborn (Rise of the Floodborn) ── */
+#lorcana .page-header[data-set="2"] {
+    background: #080816;
+}
+#lorcana .page-header[data-set="2"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(8, 8, 22, 0.90) 0%, rgba(8, 8, 22, 0.20) 45%, rgba(8, 8, 22, 0.20) 55%, rgba(8, 8, 22, 0.90) 100%),
+        url('/src/assets/lorcana-banner-2.jpg');
+}
+#lorcana .page-header[data-set="2"] .page-title em {
+    color: #fb7185;
+    text-shadow: 0 0 16px rgba(251, 113, 133, 0.45);
+}
+#lorcana .page-header[data-set="2"] .page-eyebrow {
+    color: #fca5a5;
+}
+#lorcana .page-header[data-set="2"] .set-badge {
+    background: rgba(225, 29, 72, 0.25);
+    border: 1px solid rgba(252, 165, 165, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="2"] #extension-select {
+    background: rgba(32, 11, 42, 0.88);
+    border: 1.5px solid rgba(251, 113, 133, 0.45);
+}
+
+/* ── SET 3: Les Terres d'Encres (Into the Inklands) ── */
+#lorcana .page-header[data-set="3"] {
+    background: #0b120c;
+}
+#lorcana .page-header[data-set="3"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(11, 18, 12, 0.90) 0%, rgba(11, 18, 12, 0.20) 45%, rgba(11, 18, 12, 0.20) 55%, rgba(11, 18, 12, 0.90) 100%),
+        url('/src/assets/lorcana-banner-3.jpg');
+}
+#lorcana .page-header[data-set="3"] .page-title em {
+    color: #34d399;
+    text-shadow: 0 0 16px rgba(52, 211, 153, 0.45);
+}
+#lorcana .page-header[data-set="3"] .page-eyebrow {
+    color: #a7f3d0;
+}
+#lorcana .page-header[data-set="3"] .set-badge {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(167, 243, 208, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="3"] #extension-select {
+    background: rgba(24, 31, 15, 0.88);
+    border: 1.5px solid rgba(52, 211, 153, 0.45);
+}
+
+/* ── SET 4: Le Retour d'Ursula (Ursula's Return) ── */
+#lorcana .page-header[data-set="4"] {
+    background: #050c18;
+}
+#lorcana .page-header[data-set="4"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(5, 12, 24, 0.90) 0%, rgba(5, 12, 24, 0.20) 45%, rgba(5, 12, 24, 0.20) 55%, rgba(5, 12, 24, 0.90) 100%),
+        url('/src/assets/lorcana-banner-4.jpg');
+}
+#lorcana .page-header[data-set="4"] .page-title em {
+    color: #38bdf8;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+#lorcana .page-header[data-set="4"] .page-eyebrow {
+    color: #bae6fd;
+}
+#lorcana .page-header[data-set="4"] .set-badge {
+    background: rgba(139, 92, 246, 0.25);
+    border: 1px solid rgba(186, 230, 253, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="4"] #extension-select {
+    background: rgba(13, 16, 41, 0.88);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+}
+
+/* ── SET 5: Ciel Scintillant (Shimmering Skies) ── */
+#lorcana .page-header[data-set="5"] {
+    background: #11071c;
+}
+#lorcana .page-header[data-set="5"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(17, 7, 28, 0.90) 0%, rgba(17, 7, 28, 0.20) 45%, rgba(17, 7, 28, 0.20) 55%, rgba(17, 7, 28, 0.90) 100%),
+        url('/src/assets/lorcana-banner-5.jpg');
+}
+#lorcana .page-header[data-set="5"] .page-title em {
+    color: #f472b6;
+    text-shadow: 0 0 16px rgba(244, 114, 182, 0.45);
+}
+#lorcana .page-header[data-set="5"] .page-eyebrow {
+    color: #fbcfe8;
+}
+#lorcana .page-header[data-set="5"] .set-badge {
+    background: rgba(236, 72, 153, 0.25);
+    border: 1px solid rgba(251, 207, 232, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="5"] #extension-select {
+    background: rgba(32, 11, 51, 0.88);
+    border: 1.5px solid rgba(244, 114, 182, 0.45);
+}
+
+/* ── SET 6: La Mer Azurite (Azurite Sea) ── */
+#lorcana .page-header[data-set="6"] {
+    background: #030f1e;
+}
+#lorcana .page-header[data-set="6"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(3, 15, 30, 0.90) 0%, rgba(3, 15, 30, 0.20) 45%, rgba(3, 15, 30, 0.20) 55%, rgba(3, 15, 30, 0.90) 100%),
+        url('/src/assets/lorcana-banner-6.jpg');
+}
+#lorcana .page-header[data-set="6"] .page-title em {
+    color: #38bdf8;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+#lorcana .page-header[data-set="6"] .page-eyebrow {
+    color: #bae6fd;
+}
+#lorcana .page-header[data-set="6"] .set-badge {
+    background: rgba(2, 132, 199, 0.25);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="6"] #extension-select {
+    background: rgba(7, 31, 56, 0.88);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+}
+
+/* ── SET 7: L'Île d'Archazia (Archazia's Island) ── */
+#lorcana .page-header[data-set="7"] {
+    background: #061614;
+}
+#lorcana .page-header[data-set="7"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(6, 22, 20, 0.90) 0%, rgba(6, 22, 20, 0.20) 45%, rgba(6, 22, 20, 0.20) 55%, rgba(6, 22, 20, 0.90) 100%),
+        url('/src/assets/lorcana-banner-7.jpg');
+}
+#lorcana .page-header[data-set="7"] .page-title em {
+    color: #6ee7b7;
+    text-shadow: 0 0 16px rgba(110, 231, 183, 0.45);
+}
+#lorcana .page-header[data-set="7"] .page-eyebrow {
+    color: #a7f3d0;
+}
+#lorcana .page-header[data-set="7"] .set-badge {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(110, 231, 183, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="7"] #extension-select {
+    background: rgba(11, 39, 32, 0.88);
+    border: 1.5px solid rgba(110, 231, 183, 0.45);
+}
+
+/* ── SET D23: Collection D23 ── */
+#lorcana .page-header[data-set="D23"] {
+    background: #090807;
+}
+#lorcana .page-header[data-set="D23"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(9, 8, 7, 0.90) 0%, rgba(9, 8, 7, 0.20) 45%, rgba(9, 8, 7, 0.20) 55%, rgba(9, 8, 7, 0.90) 100%),
+        url('/src/assets/lorcana-banner-D23.jpg');
+}
+#lorcana .page-header[data-set="D23"] .page-title em {
+    color: #ffd700;
+    text-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+}
+#lorcana .page-header[data-set="D23"] .page-eyebrow {
+    color: #fef08a;
+}
+#lorcana .page-header[data-set="D23"] .set-badge {
+    background: rgba(217, 119, 6, 0.3);
+    border: 1px solid rgba(254, 240, 138, 0.45);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="D23"] #extension-select {
+    background: rgba(22, 18, 8, 0.90);
+    border: 1.5px solid rgba(255, 215, 0, 0.5);
+}
+
+/* ── SET P1: Cartes Promo 1 ── */
+#lorcana .page-header[data-set="P1"] {
+    background: #070717;
+}
+#lorcana .page-header[data-set="P1"] .page-header-bg {
+    background-image: 
+        linear-gradient(to right, rgba(7, 7, 23, 0.90) 0%, rgba(7, 7, 23, 0.20) 45%, rgba(7, 7, 23, 0.20) 55%, rgba(7, 7, 23, 0.90) 100%),
+        url('/src/assets/lorcana-banner-P1.jpg');
+}
+#lorcana .page-header[data-set="P1"] .page-title em {
+    color: #a5b4fc;
+    text-shadow: 0 0 16px rgba(165, 180, 252, 0.45);
+}
+#lorcana .page-header[data-set="P1"] .page-eyebrow {
+    color: #e0e7ff;
+}
+#lorcana .page-header[data-set="P1"] .set-badge {
+    background: rgba(99, 102, 241, 0.25);
+    border: 1px solid rgba(165, 180, 252, 0.4);
+    color: #ffffff;
+}
+#lorcana .page-header[data-set="P1"] #extension-select {
+    background: rgba(17, 16, 41, 0.88);
+    border: 1.5px solid rgba(165, 180, 252, 0.45);
+}
