@@ -4,19 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TCG VAULT — Lorcana</title>
+    <title>TCG VAULT — Disney Lorcana</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
-        rel="stylesheet">
-  <script type="module" crossorigin src="/assets/main-CIvUbH21.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BySnzZ2P.css">
+        rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="module" crossorigin src="/assets/main-CGDJAjC1.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BQr4Rg2E.css">
 </head>
 
 <body>
 
     <nav>
-        <a class="nav-logo" href="index.html">TCG VAULT</a>
+        <a class="nav-logo" href="index.html" title="Accueil" aria-label="Accueil TCG Vault">
+            <img class="nav-logo-icon" src="/assets/tcg-vault-icon-DNeHUdoU.png" alt="TCG Vault Logo">
+        </a>
         <ul class="nav-links">
             <li><a href="index.html">Accueil</a></li>
             <li><a id="nav-ygo" href="yugioh.html">Yu-Gi-Oh</a></li>
@@ -27,13 +32,299 @@
 
     <!-- ══ LORCANA PAGE ══ -->
     <div id="lorcana" class="page active">
-        <div class="coming-soon">
-            <p class="cs-game">Lorcana</p>
-            <p class="cs-label">Collection · À venir</p>
-            <p class="cs-sub">Ajoutez votre fichier Lorcana<br>pour afficher votre collection ici</p>
+        <div class="page-header lorcana-header" data-set="1">
+            <div class="page-header-bg"></div>
+            <div class="page-header-main">
+                <p class="page-eyebrow">Disney Lorcana · Collection</p>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <h1 class="page-title" id="set-title">Premier<br><em style="font-style:italic;">Chapitre</em></h1>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                    <span class="set-badge" id="set-badge">Chapitre 1 · 2023 · Français</span>
+                    <span id="set-card-count" style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.75);letter-spacing:0.1em;">216 cartes dans le set</span>
+                </div>
+            </div>
+            <div class="page-meta" style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+                <select id="extension-select" class="ctrl-select">
+                    <!-- Rempli dynamiquement par lorcana.js -->
+                </select>
+                <div>
+                    <span style="color:#a5b4fc;">Cartes possédées (set)</span>
+                    <strong id="owned-count" style="color:#ffffff;">—</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-bar" id="stat-bar">
+            <!-- Rempli dynamiquement avec les raretés Lorcana : Commune, Peu commune, Rare, Très rare, Légendaire, Enchantée, Valeur -->
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input class="search-input" id="search-input" type="text" placeholder="Rechercher un personnage, chanson, objet...">
+            </div>
+            <div class="ctrl-divider"></div>
+            <select class="ctrl-select" id="sort-select">
+                <option value="number-asc">N° carte ↑</option>
+                <option value="number-desc">N° carte ↓</option>
+                <option value="name-asc">Nom A→Z</option>
+                <option value="name-desc">Nom Z→A</option>
+                <option value="price-asc">Prix ↑</option>
+                <option value="price-desc">Prix ↓</option>
+            </select>
+            <select class="ctrl-select" id="rarity-filter">
+                <option value="all">Toutes raretés</option>
+                <option value="Commune">Commune</option>
+                <option value="Peu commune">Peu commune</option>
+                <option value="Rare">Rare</option>
+                <option value="Très rare">Très rare</option>
+                <option value="Légendaire">Légendaire</option>
+                <option value="Enchantée">Enchantée</option>
+            </select>
+            <div class="ctrl-divider"></div>
+            <button class="ctrl-btn active" id="filter-all" onclick="window.setOwnerFilter('all')">Toutes</button>
+            <button class="ctrl-btn" id="filter-owned" onclick="window.setOwnerFilter('owned')">Possédées</button>
+            <button class="ctrl-btn" id="filter-missing" onclick="window.setOwnerFilter('missing')">Manquantes</button>
+            <div class="ctrl-divider"></div>
+            <span class="results-count" id="results-count">— cartes</span>
+        </div>
+
+        <div class="loading-bar" id="loading-bar"></div>
+
+        <div class="card-grid" id="card-grid"></div>
+    </div>
+
+    <!-- ══ MODAL DÉTAILS CARTE ══ -->
+    <div class="modal-overlay" id="modal-overlay" onclick="window.closeModalOutside(event)">
+        <!-- Flanking navigation arrows (Desktop floating) -->
+        <button type="button" class="modal-nav-floating prev" id="modal-nav-floating-prev" onclick="window.navigateModalCard(-1); event.stopPropagation();" title="Carte précédente (← ou clic)" aria-label="Carte précédente">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="modal-nav-floating next" id="modal-nav-floating-next" onclick="window.navigateModalCard(1); event.stopPropagation();" title="Carte suivante (→ ou clic)" aria-label="Carte suivante">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="window.closeModal()">✕</button>
+            <div class="modal-img-col">
+                <div class="modal-card-display" id="modal-card-display">
+                    <img class="modal-img" id="modal-img" src="" alt=""
+                        onerror="this.style.display='none';document.getElementById('modal-img-placeholder').style.display='flex'">
+                    <div class="modal-img-placeholder" id="modal-img-placeholder" style="display:none">Image non disponible</div>
+                    <div class="foil-overlay"></div>
+                    <div class="lorcana-enchanted-badge">
+                        <span>LORCANA</span>
+                        <strong>ENCHANTÉE</strong>
+                    </div>
+                    <div class="modal-card-rarity-pill" id="modal-card-rarity-badge">Commune</div>
+                </div>
+
+                <!-- Custom Photo Controls -->
+                <button type="button" class="custom-img-toggle-btn" id="btn-toggle-custom-img" onclick="window.toggleCustomImgPanel()">
+                    📷 Personnaliser la photo de cette rareté
+                </button>
+                <div class="custom-img-panel" id="custom-img-panel">
+                    <input type="url" class="custom-img-input" id="input-custom-img" placeholder="https://... URL de l'image">
+                    <div class="custom-img-btn-row">
+                        <button type="button" class="btn-apply-img" onclick="window.applyCustomCardImage()">Appliquer</button>
+                        <button type="button" class="btn-reset-img" onclick="window.resetCustomCardImage()">Réinitialiser</button>
+                    </div>
+                </div>
+
+                <div style="width:100%; margin-top:8px;">
+                    <div class="modal-section-title">Condition</div>
+                    <div class="condition-wrap" id="condition-wrap">
+                        <button class="condition-btn active" data-cond="NM" onclick="window.setCondition(this)">NM</button>
+                        <button class="condition-btn" data-cond="EX" onclick="window.setCondition(this)">EX</button>
+                        <button class="condition-btn" data-cond="GD" onclick="window.setCondition(this)">GD</button>
+                        <button class="condition-btn" data-cond="LP" onclick="window.setCondition(this)">LP</button>
+                        <button class="condition-btn" data-cond="PO" onclick="window.setCondition(this)">PO</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-info-col">
+                <div class="modal-header-nav-row">
+                    <div>
+                        <p class="modal-eyebrow" id="modal-number">—</p>
+                        <h2 class="modal-name" id="modal-name">—</h2>
+                        <p class="modal-ja" id="modal-ja">—</p>
+                    </div>
+                    <div class="modal-card-nav-controls">
+                        <button type="button" class="modal-header-nav-btn" onclick="window.navigateModalCard(-1)" title="Carte précédente (Touche ←)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <span class="modal-nav-counter-display" id="modal-nav-counter">— / —</span>
+                        <button type="button" class="modal-header-nav-btn" onclick="window.navigateModalCard(1)" title="Carte suivante (Touche →)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Rarity Selector -->
+                <div class="modal-section" style="border-top:none; padding-top:0;">
+                    <div class="modal-section-title">
+                        <span>Rareté & Finition sélectionnée</span>
+                        <span class="modal-rarity-badge" id="modal-rarity-count-badge">—</span>
+                    </div>
+                    <div class="rarity-tabs" id="modal-rarity-tabs">
+                        <!-- Rempli par renderRarityTabs() -->
+                    </div>
+
+                    <div class="modal-owned-toggle-row">
+                        <label class="modal-toggle-label">
+                            <input type="checkbox" id="modal-rarity-owned-check" onchange="window.handleRarityOwnedToggle()">
+                            <span>Possédée dans cette finition</span>
+                        </label>
+                        <span class="owned-status-badge is-missing" id="modal-rarity-owned-badge">Non possédée</span>
+                    </div>
+
+                    <!-- Interactive Copies / Quantity Counter -->
+                    <div class="modal-quantity-row">
+                        <div class="modal-quantity-label-wrap">
+                            <span class="modal-quantity-title">Exemplaires possédés :</span>
+                            <span class="modal-quantity-subtitle">Compteur d'unités de cette finition</span>
+                        </div>
+                        <div class="quantity-stepper">
+                            <button type="button" class="qty-btn qty-minus" onclick="window.stepCardQuantity(-1)" title="Retirer un exemplaire (−)">−</button>
+                            <input type="number" id="modal-card-quantity-input" min="0" max="999" value="0" onchange="window.setCardQuantityFromInput(this.value)" oninput="window.setCardQuantityFromInput(this.value)">
+                            <button type="button" class="qty-btn qty-plus" onclick="window.stepCardQuantity(1)" title="Ajouter un exemplaire (+)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manual Pricing Editor for Active Rarity -->
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <span>Prix manuels par plateforme</span>
+                        <span id="modal-pricing-rarity-name" style="color:var(--black);font-weight:600;">—</span>
+                    </div>
+
+                    <div class="price-inputs-grid">
+                        <div class="price-field">
+                            <span class="price-field-label">CardMarket</span>
+                            <div class="price-input-wrap">
+                                <span class="price-currency-tag">€</span>
+                                <input type="number" step="0.01" min="0" class="platform-price-input" id="input-price-cardmarket" placeholder="0.00" oninput="window.calcModalLiveAvg()">
+                            </div>
+                        </div>
+                        <div class="price-field">
+                            <span class="price-field-label">TCGPlayer</span>
+                            <div class="price-input-wrap">
+                                <span class="price-currency-tag">$</span>
+                                <input type="number" step="0.01" min="0" class="platform-price-input" id="input-price-tcgplayer" placeholder="0.00" oninput="window.calcModalLiveAvg()">
+                            </div>
+                        </div>
+                        <div class="price-field">
+                            <span class="price-field-label">eBay (avg)</span>
+                            <div class="price-input-wrap">
+                                <span class="price-currency-tag">€</span>
+                                <input type="number" step="0.01" min="0" class="platform-price-input" id="input-price-ebay" placeholder="0.00" oninput="window.calcModalLiveAvg()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="price-avg-box">
+                        <div class="price-avg-box-left">
+                            <span class="price-avg-sub">Moyenne calculée pour cette finition</span>
+                            <span class="price-avg-rarity" id="modal-calc-avg-rarity">—</span>
+                        </div>
+                        <div class="price-avg-num" id="modal-calc-avg">€ —</div>
+                    </div>
+
+                    <div class="price-actions-row">
+                        <button type="button" class="btn-save-prices" id="btn-save-prices" onclick="window.saveCurrentRarityPrices()">
+                            💾 Enregistrer les prix
+                        </button>
+                        <button type="button" class="btn-clear-prices" id="btn-clear-prices" onclick="window.clearCurrentRarityPrices()">
+                            Effacer
+                        </button>
+                        <span class="save-status-toast" id="save-price-toast">✓ Prix enregistrés !</span>
+                    </div>
+                </div>
+
+                <!-- Price History Graph for Active Rarity -->
+                <div class="modal-section price-history-section">
+                    <div class="modal-section-title">
+                        <div class="history-title-group">
+                            <span>Historique des prix</span>
+                            <span class="history-rarity-pill" id="modal-history-rarity">—</span>
+                        </div>
+                        <div class="history-controls-group">
+                            <button type="button" class="history-ctrl-btn" id="btn-toggle-graph-orientation" onclick="window.toggleGraphOrientation()" title="Inverser les axes X / Y">
+                                <span id="graph-orientation-label">⇄ X: Prix / Y: Mois</span>
+                            </button>
+                            <div class="history-year-selector">
+                                <button type="button" class="history-year-arrow" onclick="window.changeGraphYear(-1)" title="Année précédente">‹</button>
+                                <span class="history-year-display" id="graph-current-year">2026</span>
+                                <button type="button" class="history-year-arrow" onclick="window.changeGraphYear(1)" title="Année suivante">›</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graph Container -->
+                    <div class="price-graph-container" id="price-graph-container">
+                        <!-- Dynamically populated by priceChart.js -->
+                    </div>
+
+                    <!-- Mini action row : Saisie datée & effacer historique -->
+                    <div class="history-sub-bar">
+                        <button type="button" class="btn-sub-action" onclick="window.toggleAddHistoryForm()">
+                            <span>+ Ajouter un relevé daté</span>
+                        </button>
+                        <button type="button" class="btn-sub-action is-danger" onclick="window.clearCurrentRarityHistory()">
+                            <span>Réinitialiser historique</span>
+                        </button>
+                    </div>
+
+                    <div class="history-form-collapsible" id="history-add-form" style="display:none;">
+                        <div class="history-add-panel">
+                            <span class="history-add-title">Ajouter un relevé historique pour cette finition :</span>
+                            <div class="history-add-inputs">
+                                <select id="input-history-month" class="history-select-month">
+                                    <option value="0">Janvier</option>
+                                    <option value="1">Février</option>
+                                    <option value="2">Mars</option>
+                                    <option value="3">Avril</option>
+                                    <option value="4">Mai</option>
+                                    <option value="5">Juin</option>
+                                    <option value="6">Juillet</option>
+                                    <option value="7">Août</option>
+                                    <option value="8">Septembre</option>
+                                    <option value="9">Octobre</option>
+                                    <option value="10">Novembre</option>
+                                    <option value="11">Décembre</option>
+                                </select>
+                                <div class="price-input-wrap history-add-price-wrap">
+                                    <span class="price-currency-tag">€</span>
+                                    <input type="number" step="0.01" min="0" id="input-history-price" class="platform-price-input" placeholder="0.00">
+                                </div>
+                                <button type="button" class="btn-history-add-submit" onclick="window.submitManualHistoryEntry()">
+                                    Valider
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market links -->
+                <div class="modal-section">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                        <p class="modal-section-title" style="margin:0;">Consulter les cotes du marché</p>
+                        <button type="button" class="btn-refresh-market" onclick="window.refreshCardMarketPrice()" title="Récupérer la dernière cote en direct">⚡ Actualiser la cote</button>
+                    </div>
+                    <div class="modal-links">
+                        <a class="modal-link" id="link-cardmarket" href="#" target="_blank">CardMarket ↗</a>
+                        <a class="modal-link" id="link-tcgplayer" href="#" target="_blank">TCGPlayer ↗</a>
+                        <a class="modal-link" id="link-ebay" href="#" target="_blank">eBay ↗</a>
+                        <a class="modal-link" id="link-ygopro" href="#" target="_blank">Lorcast ↗</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
+
 </body>
 
 </html>

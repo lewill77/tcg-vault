@@ -8,15 +8,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
-        rel="stylesheet">
-  <script type="module" crossorigin src="/assets/main-CIvUbH21.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BySnzZ2P.css">
+        rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="module" crossorigin src="/assets/main-CGDJAjC1.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BQr4Rg2E.css">
 </head>
 
 <body>
 
     <nav>
-        <a class="nav-logo" href="index.html">TCG VAULT</a>
+        <a class="nav-logo" href="index.html" title="Accueil" aria-label="Accueil TCG Vault">
+            <img class="nav-logo-icon" src="/assets/tcg-vault-icon-DNeHUdoU.png" alt="TCG Vault Logo">
+        </a>
         <ul class="nav-links">
             <li><a class="active" href="index.html">Accueil</a></li>
             <li><a id="nav-ygo" href="yugioh.html">Yu-Gi-Oh</a></li>
@@ -29,8 +34,10 @@
     <div id="home" class="page active">
         <div class="home-hero">
             <p class="home-eyebrow">Catalogue de collection</p>
-            <h1 class="home-title">TCG<br><em>Vault</em></h1>
-            <p class="home-subtitle">Trading Card Collection — 2024</p>
+            <div class="home-title-logo-wrap">
+                <img class="home-title-logo" src="/assets/tcg-vault-cropped-ina_UElO.png" alt="TCG Vault — Trading Card Collection">
+            </div>
+            <h1 class="sr-only">TCG Vault — Trading Card Collection</h1>
         </div>
         <div class="home-divider"></div>
         <div class="tcg-grid">
@@ -38,42 +45,33 @@
             <a class="tcg-card" href="yugioh.html" style="text-decoration:none; color:inherit;">
                 <div class="tcg-logo-wrap">
                     <img class="tcg-logo"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Yu-Gi-Oh%21_arc-v_logo.png/320px-Yu-Gi-Oh%21_arc-v_logo.png"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                        alt="Yu-Gi-Oh">
-                    <span class="tcg-logo-text" style="display:none">Yu-Gi-Oh!</span>
+                        src="/assets/yugioh-D0REEw6F.png"
+                        alt="Yu-Gi-Oh!">
                 </div>
-                <p class="tcg-name">Yu-Gi-Oh !</p>
-                <p class="tcg-count" id="ygo-count">204 cartes — 1 extension</p>
-                <p class="tcg-set">QCCU · Quarter Century Chronicle</p>
+                <p class="tcg-count" id="ygo-card-count"><span id="ygo-owned-count">0</span> / 777 cartes obtenues</p>
+                <p class="tcg-set" id="ygo-set-count">2 extensions</p>
                 <span class="tcg-cta">Voir la collection →</span>
             </a>
 
             <a class="tcg-card" href="lorcana.html" style="text-decoration:none; color:inherit;">
                 <div class="tcg-logo-wrap">
-                    <img class="tcg-logo"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Disney_Lorcana_logo.svg/320px-Disney_Lorcana_logo.svg.png"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                        alt="Lorcana">
-                    <span class="tcg-logo-text" style="display:none">Lorcana</span>
+                    <img class="tcg-logo tcg-logo-lorcana"
+                        src="/assets/lorcana-B-s7Z2bD.png"
+                        alt="Disney Lorcana">
                 </div>
-                <p class="tcg-name">Lorcana</p>
-                <p class="tcg-count">À venir</p>
-                <p class="tcg-set">Disney · Lorcana TCG</p>
-                <span class="tcg-unavail">Prochainement disponible</span>
+                <p class="tcg-count" id="lorcana-card-count"><span id="lorcana-owned-count">0</span> / 1610 cartes obtenues</p>
+                <p class="tcg-set" id="lorcana-set-count">9 extensions</p>
+                <span class="tcg-cta">Voir la collection →</span>
             </a>
 
             <a class="tcg-card" href="pokemon.html" style="text-decoration:none; color:inherit;">
                 <div class="tcg-logo-wrap">
                     <img class="tcg-logo"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/320px-International_Pok%C3%A9mon_logo.svg.png"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        src="/assets/pokemon-CvmKnW1r.png"
                         alt="Pokémon">
-                    <span class="tcg-logo-text" style="display:none">Pokémon</span>
                 </div>
-                <p class="tcg-name">Pokémon</p>
-                <p class="tcg-count">À venir</p>
-                <p class="tcg-set">The Pokémon Company</p>
+                <p class="tcg-count">0 carte obtenue</p>
+                <p class="tcg-set">0 extension</p>
                 <span class="tcg-unavail">Prochainement disponible</span>
             </a>
 

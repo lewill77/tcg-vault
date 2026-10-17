@@ -1,69 +1,151 @@
 import { YGO_CARDS } from '../../data/ygo-cards.js';
 import { renderCards, getFilteredCards } from '../components/cardGrid.js';
 import { fetchSetPrices } from '../api.js';
-import { getPriceForCard, getAvgPrice } from '../utils/formatters.js';
-import { state } from '../state.js';
+import { getPriceForCard, getAvgPrice, getCardRarityPrices } from '../utils/formatters.js';
+import { state, getOwnedRarities, getCardRarityQuantity } from '../state.js';
 
 export async function loadYGOPage() {
+    updateRarityFilterDropdown();
     updateStats();
+    updateTotalValue();
     renderCards(getFilteredCards());
     await fetchSetPrices();
+    updateTotalValue();
+}
+
+export function updateRarityFilterDropdown() {
+    const filter = document.getElementById('rarity-filter');
+    if (!filter) return;
+
+    const setCards = YGO_CARDS.filter(c => c.number.startsWith(state.currentSet));
+    const raritySet = new Set();
+    setCards.forEach(c => {
+        (c.available_rarities || []).forEach(r => raritySet.add(r));
+    });
+
+    const rarities = Array.from(raritySet);
+    // Order standard rarities nicely if present
+    const order = ['Common', 'Rare', 'Super Rare', 'Ultra Rare', 'Secret Rare', 'Ultimate Rare', 'Quarter Century', 'Ghost Rare'];
+    rarities.sort((a, b) => {
+        const ia = order.indexOf(a);
+        const ib = order.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+    });
+
+    const currentVal = filter.value;
+    filter.innerHTML = `
+        <option value="all">Toutes raretés</option>
+        ${rarities.map(r => `<option value="${r}">${r}</option>`).join('')}
+    `;
+
+    if (rarities.includes(currentVal)) {
+        filter.value = currentVal;
+    } else {
+        filter.value = 'all';
+    }
 }
 
 export function updateStats() {
-    let sr = 0, ur = 0, scr = 0, ultr = 0, qc = 0;
-    let srTot = 0, urTot = 0, scrTot = 0, ultrTot = 0, qcTot = 0;
-
     const setCards = YGO_CARDS.filter(c => c.number.startsWith(state.currentSet));
+    const availCounts = {};
+    const ownedCounts = {};
+    let totalSlots = 0;
+    let totalOwnedSlots = 0;
 
-    // Some cards in QCCU-JP have multiple rarities available. We need to count the totals from somewhere, 
-    // but the provided ygo-cards.js doesn't contain a `available_rarities` field yet. 
-    // However, looking at the user's Excel screenshot:
-    // Super Rare: 119
-    // Ultra Rare (UR): 81
-    // Secret Rare: 199
-    // Ultimate Rare (ULTR): 60
-    // Quarter Century: 203
-    // Total cards: 662
-    // We will hardcode these max values for QCCU-JP for now until the data structure supports it
-    if (state.currentSet === 'QCCU-JP') {
-        srTot = 119; urTot = 81; scrTot = 199; ultrTot = 60; qcTot = 203;
+    // Standard counts for QCCU if applicable
+    const qccuTotals = {
+        'Super Rare': 119,
+        'Ultra Rare': 81,
+        'Secret Rare': 199,
+        'Ultimate Rare': 60,
+        'Quarter Century': 203
+    };
+
+    setCards.forEach(c => {
+        const avail = c.available_rarities || [];
+        const owned = getOwnedRarities(c);
+
+        avail.forEach(r => {
+            availCounts[r] = (availCounts[r] || 0) + 1;
+            totalSlots++;
+        });
+
+        owned.forEach(r => {
+            ownedCounts[r] = (ownedCounts[r] || 0) + 1;
+            totalOwnedSlots++;
+        });
+    });
+
+    // Determine rarities to display in the stat bar
+    const order = ['Common', 'Rare', 'Super Rare', 'Ultra Rare', 'Secret Rare', 'Ultimate Rare', 'Quarter Century', 'Ghost Rare'];
+    const setRarities = Object.keys(availCounts).sort((a, b) => {
+        const ia = order.indexOf(a);
+        const ib = order.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+    });
+
+    const statBar = document.getElementById('stat-bar');
+    if (statBar) {
+        statBar.innerHTML = setRarities.map(r => {
+            let total = availCounts[r] || 0;
+            if (state.currentSet === 'QCCU-JP' && qccuTotals[r]) {
+                total = qccuTotals[r];
+            }
+            const owned = ownedCounts[r] || 0;
+            return `
+                <div class="stat-item">
+                    <div class="stat-label">${r}</div>
+                    <div class="stat-value">${owned} / ${total}</div>
+                </div>
+                <div class="stat-bar-divider"></div>
+            `;
+        }).join('') + `
+            <div class="stat-item">
+                <div class="stat-label">Valeur estimée</div>
+                <div class="stat-value" id="stat-val">—</div>
+            </div>
+        `;
     }
 
-    setCards.forEach(c => {
-        if (c.owned_rarities.includes('Super Rare')) sr++;
-        if (c.owned_rarities.includes('Ultra Rare')) ur++;
-        if (c.owned_rarities.includes('Secret Rare')) scr++;
-        if (c.owned_rarities.includes('Ultimate Rare')) ultr++;
-        if (c.owned_rarities.includes('Quarter Century')) qc++;
-    });
-
-    document.getElementById('stat-sr').textContent = srTot > 0 ? `${sr} / ${srTot}` : sr;
-    document.getElementById('stat-ur').textContent = urTot > 0 ? `${ur} / ${urTot}` : ur;
-    document.getElementById('stat-scr').textContent = scrTot > 0 ? `${scr} / ${scrTot}` : scr;
-    document.getElementById('stat-ultr').textContent = ultrTot > 0 ? `${ultr} / ${ultrTot}` : ultr;
-    document.getElementById('stat-qc').textContent = qcTot > 0 ? `${qc} / ${qcTot}` : qc;
-
-    // Calculate total owned by summing up the number of rarities owned per card
-    let owned = 0;
-    setCards.forEach(c => {
-        owned += c.owned_rarities.length;
-    });
-
-    const totalInSet = srTot + urTot + scrTot + ultrTot + qcTot;
-
-    document.getElementById('owned-count').textContent = totalInSet > 0 ? `${owned} / ${totalInSet}` : owned;
+    const ownedCountEl = document.getElementById('owned-count');
+    if (ownedCountEl) {
+        let maxCardsInSet = totalSlots;
+        if (state.currentSet === 'QCCU-JP') maxCardsInSet = 662;
+        ownedCountEl.textContent = `${totalOwnedSlots} / ${maxCardsInSet}`;
+    }
 }
 
 export function updateTotalValue() {
     let total = 0;
     const setCards = YGO_CARDS.filter(c => c.number.startsWith(state.currentSet));
+
     setCards.forEach(c => {
-        if (c.owned_rarities.length > 0) {
-            const p = getPriceForCard(c.en_name);
-            const avg = getAvgPrice(p);
-            if (avg) total += avg;
+        const owned = getOwnedRarities(c);
+        if (owned.length > 0) {
+            owned.forEach(r => {
+                const qty = getCardRarityQuantity(c.number, r) || 1;
+                // Priority 1: User manual price for this card and rarity
+                const manual = getCardRarityPrices(c.number, r);
+                if (manual && manual.avg > 0) {
+                    total += manual.avg * qty;
+                } else {
+                    // Priority 2: API price cache
+                    const p = getPriceForCard(c.en_name);
+                    const avg = getAvgPrice(p);
+                    if (avg) total += avg * qty;
+                }
+            });
         }
     });
-    document.getElementById('stat-val').textContent = total > 0 ? '€' + total.toFixed(0) : '—';
+
+    const statVal = document.getElementById('stat-val');
+    if (statVal) {
+        statVal.textContent = total > 0 ? '€ ' + total.toFixed(2) : '—';
+    }
 }
