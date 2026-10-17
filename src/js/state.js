@@ -1,3 +1,26 @@
+import { YGO_CARDS } from '../data/ygo-cards.js';
+import { LORCANA_CARDS } from '../data/lorcana-cards.js';
+
+const cardMap = new Map();
+function initCardMap() {
+    if (cardMap.size > 0) return;
+    for (let i = 0; i < YGO_CARDS.length; i++) {
+        const c = YGO_CARDS[i];
+        if (c && c.number) cardMap.set(c.number, c);
+    }
+    for (let i = 0; i < LORCANA_CARDS.length; i++) {
+        const c = LORCANA_CARDS[i];
+        if (c && c.number) cardMap.set(c.number, c);
+    }
+}
+
+export function findCard(cardOrNumber) {
+    if (!cardOrNumber) return null;
+    if (typeof cardOrNumber === 'object') return cardOrNumber;
+    initCardMap();
+    return cardMap.get(cardOrNumber) || null;
+}
+
 export const state = {
     priceCache: {},
     userPrices: JSON.parse(localStorage.getItem('tcg_vault_user_prices') || '{}'),
@@ -48,42 +71,56 @@ export function saveCustomImages() {
     }
 }
 
-export function getOwnedRarities(card) {
-    if (!card) return [];
-    if (state.userOwned[card.number] !== undefined) {
-        return state.userOwned[card.number];
+export function getOwnedRarities(cardOrNumber) {
+    if (!cardOrNumber) return [];
+    const card = findCard(cardOrNumber);
+    const num = (card && card.number) || (typeof cardOrNumber === 'string' ? cardOrNumber : null);
+    if (!num) return [];
+    if (state.userOwned[num] !== undefined) {
+        return state.userOwned[num];
     }
-    return card.owned_rarities || [];
+    return (card && card.owned_rarities) || [];
 }
 
-export function isRarityOwned(card, rarity) {
-    return getOwnedRarities(card).includes(rarity);
+export function isRarityOwned(cardOrNumber, rarity) {
+    return getOwnedRarities(cardOrNumber).includes(rarity);
 }
 
-export function getCardRarityQuantity(cardNumber, rarity) {
-    if (!cardNumber || !rarity) return 0;
-    if (state.userQuantities[cardNumber] && state.userQuantities[cardNumber][rarity] !== undefined) {
-        return Math.max(0, parseInt(state.userQuantities[cardNumber][rarity], 10) || 0);
+export function getCardRarityQuantity(cardOrNumber, rarity) {
+    if (!cardOrNumber || !rarity) return 0;
+    const card = findCard(cardOrNumber);
+    const num = (card && card.number) || (typeof cardOrNumber === 'string' ? cardOrNumber : null);
+    if (!num) return 0;
+
+    if (state.userQuantities[num] && state.userQuantities[num][rarity] !== undefined) {
+        return Math.max(0, parseInt(state.userQuantities[num][rarity], 10) || 0);
     }
-    // Rétrocompatibilité : si déjà marqué comme possédé dans userOwned
-    const cardOwned = state.userOwned[cardNumber] || [];
-    return cardOwned.includes(rarity) ? 1 : 0;
+    
+    // Rétrocompatibilité et possession par défaut :
+    // Si la rareté est possédée (soit dans userOwned, soit dans les raretés initiales de la carte),
+    // la quantité par défaut est au moins 1 !
+    const owned = getOwnedRarities(card || num);
+    return owned.includes(rarity) ? 1 : 0;
 }
 
-export function setCardRarityQuantity(cardNumber, rarity, quantity) {
-    if (!cardNumber || !rarity) return 0;
+export function setCardRarityQuantity(cardOrNumber, rarity, quantity) {
+    if (!cardOrNumber || !rarity) return 0;
+    const card = findCard(cardOrNumber);
+    const num = (card && card.number) || (typeof cardOrNumber === 'string' ? cardOrNumber : null);
+    if (!num) return 0;
+
     const qty = Math.max(0, parseInt(quantity, 10) || 0);
 
-    if (!state.userQuantities[cardNumber]) {
-        state.userQuantities[cardNumber] = {};
+    if (!state.userQuantities[num]) {
+        state.userQuantities[num] = {};
     }
-    state.userQuantities[cardNumber][rarity] = qty;
+    state.userQuantities[num][rarity] = qty;
 
     // Synchronisation automatique avec userOwned
-    if (!state.userOwned[cardNumber]) {
-        state.userOwned[cardNumber] = [];
+    if (state.userOwned[num] === undefined) {
+        state.userOwned[num] = [...getOwnedRarities(card || num)];
     }
-    const current = state.userOwned[cardNumber];
+    const current = state.userOwned[num];
     const idx = current.indexOf(rarity);
     if (qty > 0 && idx === -1) {
         current.push(rarity);
@@ -91,31 +128,28 @@ export function setCardRarityQuantity(cardNumber, rarity, quantity) {
         current.splice(idx, 1);
     }
 
-    if (qty === 0) {
-        delete state.userQuantities[cardNumber][rarity];
-        if (Object.keys(state.userQuantities[cardNumber]).length === 0) {
-            delete state.userQuantities[cardNumber];
-        }
-    }
-
     saveUserQuantities();
     saveUserOwned();
     return qty;
 }
 
-export function toggleCardRarityOwned(card, rarity) {
-    if (!card) return [];
-    const current = [...getOwnedRarities(card)];
+export function toggleCardRarityOwned(cardOrNumber, rarity) {
+    if (!cardOrNumber) return [];
+    const card = findCard(cardOrNumber);
+    const num = (card && card.number) || (typeof cardOrNumber === 'string' ? cardOrNumber : null);
+    if (!num) return [];
+
+    const current = [...getOwnedRarities(card || num)];
     const idx = current.indexOf(rarity);
     if (idx > -1) {
         current.splice(idx, 1);
-        setCardRarityQuantity(card.number, rarity, 0);
+        setCardRarityQuantity(num, rarity, 0);
     } else {
         current.push(rarity);
-        const prevQty = getCardRarityQuantity(card.number, rarity);
-        setCardRarityQuantity(card.number, rarity, prevQty > 0 ? prevQty : 1);
+        const prevQty = getCardRarityQuantity(card || num, rarity);
+        setCardRarityQuantity(num, rarity, prevQty > 0 ? prevQty : 1);
     }
-    state.userOwned[card.number] = current;
+    state.userOwned[num] = current;
     saveUserOwned();
     return current;
 }

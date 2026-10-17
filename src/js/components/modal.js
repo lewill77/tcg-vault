@@ -121,7 +121,7 @@ export function updateModalNavState() {
 
 export function updateModalQuantityUI(card, rarity) {
     if (!card || !rarity) return;
-    const qty = getCardRarityQuantity(card.number, rarity);
+    const qty = getCardRarityQuantity(card, rarity);
     const isOwned = qty > 0;
 
     const checkEl = document.getElementById('modal-rarity-owned-check');
@@ -137,6 +137,16 @@ export function updateModalQuantityUI(card, rarity) {
     if (qtyInput) {
         qtyInput.value = qty;
     }
+
+    const cardOwnedBadge = document.getElementById('modal-card-owned-badge');
+    if (cardOwnedBadge) {
+        if (isOwned) {
+            cardOwnedBadge.textContent = qty > 1 ? `✓ Possédée (${qty} ex.)` : '✓ Possédée';
+            cardOwnedBadge.style.display = 'flex';
+        } else {
+            cardOwnedBadge.style.display = 'none';
+        }
+    }
 }
 
 export function stepCardQuantity(delta) {
@@ -144,9 +154,9 @@ export function stepCardQuantity(delta) {
     const rarity = state.selectedRarity;
     if (!card || !rarity) return;
 
-    const currentQty = getCardRarityQuantity(card.number, rarity);
+    const currentQty = getCardRarityQuantity(card, rarity);
     const newQty = Math.max(0, currentQty + delta);
-    setCardRarityQuantity(card.number, rarity, newQty);
+    setCardRarityQuantity(card, rarity, newQty);
 
     updateModalQuantityUI(card, rarity);
     renderRarityTabs();
@@ -160,7 +170,7 @@ export function setCardQuantityFromInput(val) {
     if (!card || !rarity) return;
 
     const newQty = Math.max(0, parseInt(val, 10) || 0);
-    setCardRarityQuantity(card.number, rarity, newQty);
+    setCardRarityQuantity(card, rarity, newQty);
 
     updateModalQuantityUI(card, rarity);
     renderRarityTabs();
@@ -180,14 +190,14 @@ export function renderRarityTabs() {
 
     container.innerHTML = avail.map(r => {
         const isActive = r === state.selectedRarity;
-        const qty = getCardRarityQuantity(card.number, r);
+        const qty = getCardRarityQuantity(card, r);
         const isOwned = qty > 0;
         return `
             <button type="button" 
-                    class="rarity-tab-btn ${isActive ? 'active' : ''}" 
+                    class="rarity-tab-btn ${isActive ? 'active' : ''} ${isOwned ? 'is-owned' : ''}" 
                     onclick="window.selectModalRarity('${r.replace(/'/g, "\\'")}')">
                 <span>${r}</span>
-                ${isOwned ? `<span class="tab-owned-check">✓</span>${qty > 1 ? `<span class="tab-qty-badge">×${qty}</span>` : ''}` : ''}
+                ${isOwned ? `<span class="tab-owned-check">✓</span><span class="tab-qty-badge">×${qty}</span>` : ''}
             </button>
         `;
     }).join('');
@@ -448,13 +458,13 @@ export function handleRarityOwnedToggle() {
     if (!card || !rarity) return;
 
     const checked = document.getElementById('modal-rarity-owned-check').checked;
-    const currentQty = getCardRarityQuantity(card.number, rarity);
+    const currentQty = getCardRarityQuantity(card, rarity);
 
     if (checked) {
         const newQty = currentQty > 0 ? currentQty : 1;
-        setCardRarityQuantity(card.number, rarity, newQty);
+        setCardRarityQuantity(card, rarity, newQty);
     } else {
-        setCardRarityQuantity(card.number, rarity, 0);
+        setCardRarityQuantity(card, rarity, 0);
     }
 
     updateModalQuantityUI(card, rarity);
