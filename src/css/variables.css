@@ -1,0 +1,11 @@
+:root {
+  --black: #0a0a0a;
+  --white: #f8f7f4;
+  --grey-light: #e8e6e1;
+  --grey-mid: #b8b4ac;
+  --grey-dark: #3a3835;
+  --accent: #0a0a0a;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'Space Grotesk', sans-serif;
+}

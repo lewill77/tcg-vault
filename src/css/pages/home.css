@@ -1,0 +1,219 @@
+/* ══════════════════════════════════
+   HOME PAGE
+══════════════════════════════════ */
+#home {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.home-hero {
+    padding-top: 120px;
+    padding-bottom: 40px;
+    text-align: center;
+    position: relative;
+}
+
+.home-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    margin-bottom: 24px;
+}
+
+.home-title {
+    font-family: var(--font-display);
+    font-size: clamp(60px, 10vw, 120px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 24px;
+}
+
+.home-title em {
+    font-style: italic;
+    font-weight: 300;
+}
+
+.home-subtitle {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--grey-mid);
+    text-transform: uppercase;
+}
+
+.home-divider {
+    width: 1px;
+    height: 60px;
+    background: var(--grey-light);
+    margin: 40px auto;
+}
+
+/* TCG CARDS */
+.tcg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--grey-light);
+    border-left: 1px solid var(--grey-light);
+    max-width: 1200px;
+    margin: 0 auto 0;
+    width: 100%;
+}
+
+.tcg-card {
+    border-right: 1px solid var(--grey-light);
+    border-bottom: 1px solid var(--grey-light);
+    padding: 60px 40px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    text-align: center;
+}
+
+.tcg-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--black);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0, 1);
+}
+
+.tcg-card:hover::after {
+    transform: scaleX(1);
+}
+
+.tcg-card:hover {
+    background: var(--black);
+}
+
+.tcg-card:hover .tcg-name,
+.tcg-card:hover .tcg-count,
+.tcg-card:hover .tcg-set,
+.tcg-card:hover .tcg-cta {
+    color: var(--white);
+}
+
+.tcg-card:hover .tcg-logo {
+    filter: invert(1);
+}
+
+.tcg-card:hover .tcg-unavail {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.tcg-logo-wrap {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.tcg-logo {
+    max-height: 60px;
+    max-width: 180px;
+    object-fit: contain;
+    transition: filter 0.3s;
+    filter: grayscale(1);
+}
+
+.tcg-logo-text {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.tcg-name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.tcg-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--grey-mid);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    transition: color 0.3s;
+}
+
+.tcg-set {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--grey-mid);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    transition: color 0.3s;
+}
+
+.tcg-cta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+}
+
+.tcg-unavail {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--grey-mid);
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.home-footer {
+    margin-top: auto;
+    padding: 24px 40px;
+    border-top: 1px solid var(--grey-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-footer span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--grey-mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .tcg-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-title {
+        font-size: 48px;
+    }
+
+    .tcg-card {
+        padding: 40px 20px;
+    }
+}

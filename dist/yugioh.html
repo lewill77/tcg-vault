@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCG VAULT — Yu-Gi-Oh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
+        rel="stylesheet">
+  <script type="module" crossorigin src="/assets/yugioh-CqU8jdxb.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-CIvUbH21.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-BySnzZ2P.css">
+</head>
+
+<body>
+
+    <nav>
+        <a class="nav-logo" href="index.html">TCG VAULT</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a id="nav-ygo" class="active" href="yugioh.html">Yu-Gi-Oh</a></li>
+            <li><a id="nav-lorcana" href="lorcana.html">Lorcana</a></li>
+            <li><a id="nav-pokemon" href="pokemon.html">Pokémon</a></li>
+        </ul>
+    </nav>
+
+    <!-- ══ YU-GI-OH PAGE ══ -->
+    <div id="yugioh" class="page active">
+        <div class="page-header">
+            <div>
+                <p class="page-eyebrow">Yu-Gi-Oh! · Collection</p>
+                <h1 class="page-title">Quarter Century<br>Chronicle <em style="font-style:italic">Unity</em></h1>
+                <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                    <span class="set-badge">QCCU · 2024 · Japonais</span>
+                    <span
+                        style="font-family:var(--font-mono);font-size:10px;color:var(--grey-mid);letter-spacing:0.1em;">205
+                        cartes dans le set</span>
+                </div>
+            </div>
+            <div class="page-meta">
+                <span>Cartes possédées</span>
+                <strong id="owned-count">—</strong>
+            </div>
+        </div>
+
+        <div class="stat-bar" id="stat-bar">
+            <div class="stat-item">
+                <div class="stat-label">Super Rare</div>
+                <div class="stat-value" id="stat-sr">—</div>
+            </div>
+            <div class="stat-bar-divider"></div>
+            <div class="stat-item">
+                <div class="stat-label">Ultra Rare</div>
+                <div class="stat-value" id="stat-ur">—</div>
+            </div>
+            <div class="stat-bar-divider"></div>
+            <div class="stat-item">
+                <div class="stat-label">Secret Rare</div>
+                <div class="stat-value" id="stat-scr">—</div>
+            </div>
+            <div class="stat-bar-divider"></div>
+            <div class="stat-item">
+                <div class="stat-label">Ultimate Rare</div>
+                <div class="stat-value" id="stat-ultr">—</div>
+            </div>
+            <div class="stat-bar-divider"></div>
+            <div class="stat-item">
+                <div class="stat-label">Quarter Century</div>
+                <div class="stat-value" id="stat-qc">—</div>
+            </div>
+            <div class="stat-bar-divider"></div>
+            <div class="stat-item">
+                <div class="stat-label">Valeur estimée</div>
+                <div class="stat-value" id="stat-val">—</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input class="search-input" id="search-input" type="text" placeholder="Rechercher une carte...">
+            </div>
+            <div class="ctrl-divider"></div>
+            <select class="ctrl-select" id="sort-select">
+                <option value="number-asc">N° carte ↑</option>
+                <option value="number-desc">N° carte ↓</option>
+                <option value="name-asc">Nom A→Z</option>
+                <option value="name-desc">Nom Z→A</option>
+                <option value="price-asc">Prix ↑</option>
+                <option value="price-desc">Prix ↓</option>
+            </select>
+            <select class="ctrl-select" id="rarity-filter">
+                <option value="all">Toutes raretés</option>
+                <option value="Super Rare">Super Rare</option>
+                <option value="Ultra Rare">Ultra Rare</option>
+                <option value="Secret Rare">Secret Rare</option>
+                <option value="Ultimate Rare">Ultimate Rare</option>
+                <option value="Quarter Century">Quarter Century</option>
+            </select>
+            <div class="ctrl-divider"></div>
+            <button class="ctrl-btn active" id="filter-all" onclick="window.setOwnerFilter('all')">Toutes</button>
+            <button class="ctrl-btn" id="filter-owned" onclick="window.setOwnerFilter('owned')">Possédées</button>
+            <button class="ctrl-btn" id="filter-missing" onclick="window.setOwnerFilter('missing')">Manquantes</button>
+            <div class="ctrl-divider"></div>
+            <span class="results-count" id="results-count">— cartes</span>
+        </div>
+
+        <div class="loading-bar" id="loading-bar"></div>
+
+        <div class="card-grid" id="card-grid"></div>
+    </div>
+
+    <!-- ══ MODAL ══ -->
+    <div class="modal-overlay" id="modal-overlay" onclick="window.closeModalOutside(event)">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="window.closeModal()">✕</button>
+            <div class="modal-img-col">
+                <img class="modal-img" id="modal-img" src="" alt=""
+                    onerror="this.style.display='none';document.getElementById('modal-img-placeholder').style.display='flex'">
+                <div class="modal-img-placeholder" id="modal-img-placeholder" style="display:none">Image non disponible
+                </div>
+                <div style="width:100%;">
+                    <div class="modal-section-title">Condition</div>
+                    <div class="condition-wrap" id="condition-wrap">
+                        <button class="condition-btn active" data-cond="NM"
+                            onclick="window.setCondition(this)">NM</button>
+                        <button class="condition-btn" data-cond="EX" onclick="window.setCondition(this)">EX</button>
+                        <button class="condition-btn" data-cond="GD" onclick="window.setCondition(this)">GD</button>
+                        <button class="condition-btn" data-cond="LP" onclick="window.setCondition(this)">LP</button>
+                        <button class="condition-btn" data-cond="PO" onclick="window.setCondition(this)">PO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-info-col">
+                <div>
+                    <p class="modal-eyebrow" id="modal-number">—</p>
+                    <h2 class="modal-name" id="modal-name">—</h2>
+                    <p class="modal-ja" id="modal-ja">—</p>
+                </div>
+
+                <div class="modal-section">
+                    <p class="modal-section-title">Prix du marché</p>
+                    <table class="price-table" id="price-table">
+                        <tr>
+                            <td>CardMarket</td>
+                            <td id="p-cardmarket">Chargement...</td>
+                        </tr>
+                        <tr>
+                            <td>TCGPlayer</td>
+                            <td id="p-tcgplayer">Chargement...</td>
+                        </tr>
+                        <tr>
+                            <td>eBay (avg)</td>
+                            <td id="p-ebay">—</td>
+                        </tr>
+                    </table>
+                    <div class="price-avg">
+                        <span id="p-avg">—</span><span>Prix moyen estimé</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <p class="modal-section-title">Raretés</p>
+                    <div class="rarity-list" id="modal-rarities"></div>
+                </div>
+
+                <div class="modal-section">
+                    <p class="modal-section-title">Liens</p>
+                    <div class="modal-links">
+                        <a class="modal-link" id="link-cardmarket" href="#" target="_blank">CardMarket</a>
+                        <a class="modal-link" id="link-ygopro" href="#" target="_blank">YGOProDeck</a>
+                        <a class="modal-link" id="link-tcgplayer" href="#" target="_blank">TCGPlayer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom load page specific scripts -->
+</body>
+
+</html>

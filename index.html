@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCG VAULT — Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/main.css">
+</head>
+
+<body>
+
+    <nav>
+        <a class="nav-logo" href="index.html">TCG VAULT</a>
+        <ul class="nav-links">
+            <li><a class="active" href="index.html">Accueil</a></li>
+            <li><a id="nav-ygo" href="yugioh.html">Yu-Gi-Oh</a></li>
+            <li><a id="nav-lorcana" href="lorcana.html">Lorcana</a></li>
+            <li><a id="nav-pokemon" href="pokemon.html">Pokémon</a></li>
+        </ul>
+    </nav>
+
+    <!-- ══ HOME PAGE ══ -->
+    <div id="home" class="page active">
+        <div class="home-hero">
+            <p class="home-eyebrow">Catalogue de collection</p>
+            <h1 class="home-title">TCG<br><em>Vault</em></h1>
+            <p class="home-subtitle">Trading Card Collection — 2024</p>
+        </div>
+        <div class="home-divider"></div>
+        <div class="tcg-grid">
+
+            <a class="tcg-card" href="yugioh.html" style="text-decoration:none; color:inherit;">
+                <div class="tcg-logo-wrap">
+                    <img class="tcg-logo"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Yu-Gi-Oh%21_arc-v_logo.png/320px-Yu-Gi-Oh%21_arc-v_logo.png"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        alt="Yu-Gi-Oh">
+                    <span class="tcg-logo-text" style="display:none">Yu-Gi-Oh!</span>
+                </div>
+                <p class="tcg-name">Yu-Gi-Oh !</p>
+                <p class="tcg-count" id="ygo-count">204 cartes — 1 extension</p>
+                <p class="tcg-set">QCCU · Quarter Century Chronicle</p>
+                <span class="tcg-cta">Voir la collection →</span>
+            </a>
+
+            <a class="tcg-card" href="lorcana.html" style="text-decoration:none; color:inherit;">
+                <div class="tcg-logo-wrap">
+                    <img class="tcg-logo"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Disney_Lorcana_logo.svg/320px-Disney_Lorcana_logo.svg.png"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        alt="Lorcana">
+                    <span class="tcg-logo-text" style="display:none">Lorcana</span>
+                </div>
+                <p class="tcg-name">Lorcana</p>
+                <p class="tcg-count">À venir</p>
+                <p class="tcg-set">Disney · Lorcana TCG</p>
+                <span class="tcg-unavail">Prochainement disponible</span>
+            </a>
+
+            <a class="tcg-card" href="pokemon.html" style="text-decoration:none; color:inherit;">
+                <div class="tcg-logo-wrap">
+                    <img class="tcg-logo"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/320px-International_Pok%C3%A9mon_logo.svg.png"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        alt="Pokémon">
+                    <span class="tcg-logo-text" style="display:none">Pokémon</span>
+                </div>
+                <p class="tcg-name">Pokémon</p>
+                <p class="tcg-count">À venir</p>
+                <p class="tcg-set">The Pokémon Company</p>
+                <span class="tcg-unavail">Prochainement disponible</span>
+            </a>
+
+        </div>
+        <div class="home-footer">
+            <span>TCG Vault © 2024</span>
+            <span>Prix moyennés · CardMarket · TCGPlayer · eBay</span>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+
+</html>
