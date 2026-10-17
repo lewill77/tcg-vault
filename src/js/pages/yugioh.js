@@ -3,6 +3,7 @@ import { renderCards, getFilteredCards } from '../components/cardGrid.js';
 import { fetchSetPrices } from '../api.js';
 import { getPriceForCard, getAvgPrice, getCardRarityPrices } from '../utils/formatters.js';
 import { state, getOwnedRarities, getCardRarityQuantity } from '../state.js';
+import { getCurrentMarketPrice } from '../utils/priceSync.js';
 
 export async function loadYGOPage() {
     updateRarityFilterDropdown();
@@ -135,10 +136,16 @@ export function updateTotalValue() {
                 if (manual && manual.avg > 0) {
                     total += manual.avg * qty;
                 } else {
-                    // Priority 2: API price cache
-                    const p = getPriceForCard(c.en_name);
-                    const avg = getAvgPrice(p);
-                    if (avg) total += avg * qty;
+                    // Priority 2: Market price for this specific rarity
+                    const market = getCurrentMarketPrice(c, r);
+                    if (market && market.avg > 0) {
+                        total += market.avg * qty;
+                    } else {
+                        // Priority 3: API price cache
+                        const p = getPriceForCard(c.en_name);
+                        const avg = getAvgPrice(p);
+                        if (avg) total += avg * qty;
+                    }
                 }
             });
         }
